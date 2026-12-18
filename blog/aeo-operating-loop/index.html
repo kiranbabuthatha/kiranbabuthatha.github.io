@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script src="/consent.js?v=20261118" defer></script>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
+
+<!-- PRIMARY SEO META -->
+<title>The AEO Operating Loop: Tracking &amp; Measuring AI Search</title>
+<meta name="description" content="How to run an AEO operating loop across ChatGPT, Gemini, and Google AI Mode: prompt tracking, gap diagnostics, and Lighthouse Agentic Browsing audits." />
+<meta name="author" content="Kiran Babu Thatha" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://kiranbabuthatha.com/blog/aeo-operating-loop/" />
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The AEO Operating Loop: Tracking &amp; Measuring AI Search" />
+<meta property="og:description" content="A practical four-step operating loop for Answer Engine Optimization: prompt tracking, gap diagnostics, Google AI Search fundamentals, and Lighthouse Agentic Browsing." />
+<meta property="og:url" content="https://kiranbabuthatha.com/blog/aeo-operating-loop/" />
+<meta property="og:site_name" content="Kiran Babu Thatha" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:author" content="https://kiranbabuthatha.com/" />
+<meta property="article:section" content="AI Search &amp; AEO" />
+<meta property="article:published_time" content="2026-12-18" />
+<meta property="article:modified_time" content="2026-12-18" />
+<meta property="og:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
+
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The AEO Operating Loop: Tracking &amp; Measuring AI Search" />
+<meta name="twitter:description" content="How to run an AEO operating loop: Track, Diagnose, Fix, and Measure across AI Overviews, ChatGPT, and Lighthouse Agentic Browsing." />
+<meta name="twitter:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta name="twitter:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
+
+<!-- FAVICON -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<!-- FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../styles.css?v=20261218b">
+
+<!-- SCHEMA.ORG STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://kiranbabuthatha.com/#person",
+      "name": "Kiran Babu Thatha",
+      "url": "https://kiranbabuthatha.com/",
+      "image": "https://kiranbabuthatha.com/og-image.png",
+      "jobTitle": ["Freelance SEO Consultant", "Senior Product Analyst"],
+      "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
+      "email": "kiranbabu.thatha@gmail.com",
+      "telephone": "+49-176-6915-0963",
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Otto-von-Guericke University Magdeburg" },
+        { "@type": "CollegeOrUniversity", "name": "Jawaharlal Nehru Technological University" }
+      ],
+      "knowsAbout": [
+        "Technical SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Lighthouse Agentic Browsing",
+        "SEO experimentation and A/B testing",
+        "Python automation",
+        "Web analytics"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/kiran-babu-thatha-0992b562/",
+        "https://github.com/kiranbabuthatha"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kiranbabuthatha.com/#website",
+      "url": "https://kiranbabuthatha.com/",
+      "name": "Kiran Babu Thatha",
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://kiranbabuthatha.com/blog/#blog",
+      "url": "https://kiranbabuthatha.com/blog/",
+      "name": "Kiran Babu Thatha Blog",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/#website" }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://kiranbabuthatha.com/blog/aeo-operating-loop/#post",
+      "headline": "The AEO Operating Loop: Tracking & Measuring AI Search",
+      "description": "How to run an AEO operating loop across ChatGPT, Gemini, and Google AI Mode: prompt tracking, gap diagnostics, and Lighthouse Agentic Browsing audits.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://kiranbabuthatha.com/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "url": "https://kiranbabuthatha.com/blog/aeo-operating-loop/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "wordCount": 2350,
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/blog/#blog" },
+      "author": { "@id": "https://kiranbabuthatha.com/#person" },
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kiranbabuthatha.com/blog/aeo-operating-loop/" },
+      "keywords": "AEO, Answer Engine Optimization, GEO, Google AI Overviews, AI Mode, query fan-out, Lighthouse Agentic Browsing, WebMCP, AI search tracking"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kiranbabuthatha.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kiranbabuthatha.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "The AEO Operating Loop", "item": "https://kiranbabuthatha.com/blog/aeo-operating-loop/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../../" class="nav-logo">Kiran<span>.</span> Babu Thatha</a>
+    <div class="nav-links" id="primary-nav">
+      <a href="../../#about">About</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#impact">Impact</a>
+      <a href="../../seo/">SEO Services</a>
+      <a href="../" class="active">Blog</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Theme: auto, follows browser setting. Activate to switch.">
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../../book/" class="nav-cta">Book a call <span class="arrow"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="sep">/</span>
+    <a href="../">Blog</a>
+    <span class="sep">/</span>
+    <span class="current">The AEO Operating Loop</span>
+  </nav>
+</div>
+
+<!-- ARTICLE HERO -->
+<header class="article-hero container">
+  <div class="article-eyebrow">AEO Series · Part 1 of 2</div>
+  <h1 class="article-title">
+    The AEO <span class="em">operating loop</span>: tracking, diagnosing &amp; measuring AI search.
+  </h1>
+  <p class="article-standfirst">
+    Answer Engine Optimization is not a list of secret AI meta-tags. It is an operational discipline built on
+    core SEO: track the real questions customers ask, diagnose why AI assistants miss or misstate your brand,
+    fix the page, technical, or agentic layer behind each gap, and measure whether answers and revenue actually moved.
+  </p>
+  <div class="article-byline">
+    <span class="author">Kiran Babu Thatha</span>
+    <span class="sep"></span>
+    <time datetime="2026-12-18">Dec 18, 2026</time>
+    <span class="sep"></span>
+    <span>11 min read</span>
+    <span class="sep"></span>
+    <span>Product Analyst and SEO Consultant</span>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<div class="article-shell container">
+  <div class="article-layout">
+
+    <!-- TOC -->
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-label">On this page</div>
+      <ol>
+        <li><a href="#what-is-aeo">What AEO is &amp; Google's rules</a></li>
+        <li><a href="#operating-loop">The 4-step operating loop</a></li>
+        <li><a href="#tracking">Tracking what people ask AI</a></li>
+        <li><a href="#diagnostics">Metrics &amp; the 4 gap types</a></li>
+        <li><a href="#agentic-readiness">Lighthouse Agentic Browsing</a></li>
+        <li><a href="#measuring-impact">Testing &amp; proving impact</a></li>
+        <li><a href="#part-2">Next: Brand &amp; content strategy</a></li>
+      </ol>
+    </aside>
+
+    <!-- CONTENT -->
+    <article class="article-body">
+
+      <div class="series-banner">
+        <div>
+          <span class="series-tag">Two-part AEO guide</span>
+          <strong>Part 1: The Operating Loop</strong> (this article) covers measurement, diagnostics, and technical/agentic readiness.
+          <a href="../aeo-brand-content-strategy/">Read Part 2: Brand &amp; Content Strategy →</a>
+        </div>
+      </div>
+
+      <!-- 1. WHAT IS AEO & GOOGLE GUIDELINES -->
+      <section id="what-is-aeo" class="article-section">
+        <h2><span class="num">/01</span> What AEO is — and what Google officially says</h2>
+        <p>
+          <strong>Answer Engine Optimization (AEO)</strong> — also referred to as GEO, LLMO, or AIO — is the
+          work of making a brand show up, be described accurately, and be cited in answers generated by AI
+          assistants such as ChatGPT, Gemini, Perplexity, Copilot, and Google's <strong>AI Overviews</strong>
+          and <strong>AI Mode</strong>.
+        </p>
+        <p>
+          Before building any workflow, it is worth grounding the discipline in
+          <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google Search Central's official guidance on AI features</a>.
+          Google is explicit on one point that cuts through most industry noise: <strong>there are no special
+          "AI SEO" meta-tags, separate files, or secret tricks required to appear in AI Overviews or AI Mode</strong>.
+          Google's generative search experiences are built directly on its core search ranking, indexing, and
+          quality systems. If a page is crawlable, indexable, and eligible to show a regular snippet in Search,
+          it is eligible to be cited as a supporting source in AI answers.
+        </p>
+        <p>
+          What <em>has</em> changed is how search engines retrieve and assemble those pages. Google highlights
+          two technical mechanisms behind its AI search experiences:
+        </p>
+        <ul>
+          <li>
+            <strong>Retrieval-Augmented Generation (RAG / Grounding):</strong> Rather than relying purely on
+            static training weights, Google queries its live Search index to fetch current, authoritative pages
+            matching the user's intent, then grounds the synthesized answer in those documents with prominent,
+            clickable links.
+          </li>
+          <li>
+            <strong>Query Fan-Out:</strong> When a user asks a multi-part or exploratory question, the model
+            automatically spawns a bundle of concurrent sub-queries in the background — breaking one complex
+            prompt into distinct sub-intents (cost, trustworthiness, edge cases, comparisons) and pulling
+            supporting pages across all of them.
+          </li>
+        </ul>
+
+        <!-- GRAPHIC 1: QUERY FAN-OUT & RAG GROUNDING -->
+        <figure class="diagram-figure">
+          <div class="diagram-head">
+            <span class="tag">Figure 01</span>
+            <span>Google Search Central · RAG &amp; Query Fan-Out</span>
+          </div>
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 760 280" role="img" aria-labelledby="fig1-title fig1-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="fig1-title">How Google AI Overviews and AI Mode use Query Fan-Out and RAG Grounding</title>
+              <desc id="fig1-desc">A user prompt fans out into three parallel sub-queries against the Google Search index, retrieves crawlable high-trust pages, and synthesizes a grounded AI answer with clickable source citations.</desc>
+              <defs>
+                <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <!-- Stage 1: User Prompt -->
+              <rect x="16" y="96" width="144" height="88" rx="8" fill="var(--bg-card)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="88" y="120" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.2">1. USER PROMPT</text>
+              <text x="88" y="142" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink)">Complex question</text>
+              <text x="88" y="160" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">"Best option, cost,</text>
+              <text x="88" y="174" text-anchor="middle" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">&amp; is Brand X fair?"</text>
+
+              <!-- Arrows to fan-out -->
+              <path d="M 160 124 C 192 124, 192 56, 224 56" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr1)" />
+              <path d="M 160 140 L 224 140" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr1)" />
+              <path d="M 160 156 C 192 156, 192 224, 224 224" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr1)" />
+
+              <!-- Stage 2: Query Fan-out -->
+              <text x="308" y="20" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)" letter-spacing="1.2">2. QUERY FAN-OUT</text>
+              <rect x="232" y="34" width="152" height="44" rx="6" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="308" y="53" text-anchor="middle" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink)">Sub-query A: Cost</text>
+              <text x="308" y="68" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">pricing &amp; fee terms</text>
+
+              <rect x="232" y="118" width="152" height="44" rx="6" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="308" y="137" text-anchor="middle" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink)">Sub-query B: Trust</text>
+              <text x="308" y="152" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)">reviews &amp; warranty</text>
+
+              <rect x="232" y="202" width="152" height="44" rx="6" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="308" y="221" text-anchor="middle" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink)">Sub-query C: Compare</text>
+              <text x="308" y="236" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--muted)">Brand X vs peers</text>
+
+              <!-- Arrows to RAG Index -->
+              <path d="M 384 56 C 414 56, 414 118, 444 118" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr1)" />
+              <path d="M 384 140 L 444 140" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr1)" />
+              <path d="M 384 224 C 414 224, 414 162, 444 162" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr1)" />
+
+              <!-- Stage 3: Live Search Index / RAG -->
+              <rect x="448" y="72" width="140" height="136" rx="8" fill="var(--bg-card)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="518" y="96" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.2">3. CORE INDEX</text>
+              <text x="518" y="116" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink)">RAG Grounding</text>
+              <line x1="466" y1="128" x2="570" y2="128" stroke="var(--line)" stroke-width="1" />
+              <text x="518" y="146" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--muted)">• Crawl &amp; indexable</text>
+              <text x="518" y="164" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--muted)">• E-E-A-T &amp; trust</text>
+              <text x="518" y="182" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--muted)">• Clear facts &amp; schema</text>
+              <text x="518" y="198" text-anchor="middle" font-family="var(--sans)" font-size="10" fill="var(--muted)">• 3rd-party sources</text>
+
+              <!-- Arrow to Answer -->
+              <path d="M 584 140 L 614 140" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr1)" />
+
+              <!-- Stage 4: Synthesized Answer -->
+              <rect x="622" y="80" width="122" height="120" rx="8" fill="var(--accent-glow)" stroke="var(--accent)" stroke-width="1.6" />
+              <text x="683" y="104" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.2">4. AI ANSWER</text>
+              <text x="683" y="126" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink)">Synthesized</text>
+              <text x="683" y="142" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink)">response</text>
+              <rect x="638" y="156" width="90" height="28" rx="4" fill="var(--bg)" stroke="var(--accent)" stroke-width="1" />
+              <text x="683" y="174" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">+ Cited URLs</text>
+            </svg>
+          </div>
+          <figcaption>
+            AI Overviews, AI Mode, and web-connected assistants do not rank pages in a separate universe: they fan
+            complex prompts into sub-queries, pull grounded documents from the search index, and cite pages that
+            answer each sub-intent clearly.
+          </figcaption>
+        </figure>
+
+        <p>
+          That mechanism explains why AEO starts with SEO fundamentals — and why an <strong>operating loop</strong>
+          is necessary. Because a single user question triggers multiple sub-queries and blends your own pages
+          with third-party reviews, forums, and comparisons, you cannot optimize what you do not systematically
+          sample, diagnose, and test.
+        </p>
+      </section>
+
+      <!-- 2. THE 4-STEP OPERATING LOOP -->
+      <section id="operating-loop" class="article-section">
+        <h2><span class="num">/02</span> The 4-step AEO operating loop</h2>
+        <p>
+          An effective AEO program runs as a closed loop with four stages: build a fixed set of real customer
+          questions, diagnose where your brand is missing or misdescribed, fix the underlying source behind each
+          gap, and measure whether AI answers and commercial outcomes changed.
+        </p>
+
+        <!-- GRAPHIC 2: THE 4-STEP OPERATING LOOP -->
+        <figure class="diagram-figure">
+          <div class="diagram-head">
+            <span class="tag">Figure 02</span>
+            <span>Closed-Loop AEO Execution Cadence</span>
+          </div>
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 760 320" role="img" aria-labelledby="fig2-title fig2-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="fig2-title">The 4-step AEO Operating Loop: Track, Diagnose, Fix, Measure</title>
+              <desc id="fig2-desc">Circular four-step operating loop connecting Track (weekly runs, quarterly prompt review), Diagnose (weekly gap list and cited domains), Fix (sprint-by-sprint content, tech, and offsite work), and Measure (4 to 8 week control tests and monthly reports).</desc>
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <!-- Center hub -->
+              <circle cx="380" cy="160" r="56" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="380" y="153" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.4">OPERATING</text>
+              <text x="380" y="170" text-anchor="middle" font-family="var(--serif)" font-size="16" font-style="italic" fill="var(--ink)">Loop</text>
+
+              <!-- Box 1: TRACK (top-left) -->
+              <rect x="28" y="20" width="260" height="108" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="28" y="20" width="5" height="108" rx="2" fill="var(--accent)" />
+              <text x="48" y="44" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.2">01 · TRACK  |  WEEKLY</text>
+              <text x="48" y="66" font-family="var(--sans)" font-size="13.5" font-weight="600" fill="var(--ink)">Fixed prompt set per market</text>
+              <text x="48" y="86" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">150–300 real questions run 3–5×/wk</text>
+              <text x="48" y="104" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">Log mentions, wording &amp; cited URLs</text>
+
+              <!-- Box 2: DIAGNOSE (top-right) -->
+              <rect x="472" y="20" width="260" height="108" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="472" y="20" width="5" height="108" rx="2" fill="var(--accent)" />
+              <text x="492" y="44" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.2">02 · DIAGNOSE  |  WEEKLY</text>
+              <text x="492" y="66" font-family="var(--sans)" font-size="13.5" font-weight="600" fill="var(--ink)">Classify gaps &amp; sources</text>
+              <text x="492" y="86" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">Missing, Wrong, Weak, or Uncited</text>
+              <text x="492" y="104" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">Rank top 20–30 cited domains</text>
+
+              <!-- Box 3: FIX (bottom-right) -->
+              <rect x="472" y="192" width="260" height="108" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="472" y="192" width="5" height="108" rx="2" fill="var(--accent)" />
+              <text x="492" y="216" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.2">03 · FIX  |  SPRINT BY SPRINT</text>
+              <text x="492" y="238" font-family="var(--sans)" font-size="13.5" font-weight="600" fill="var(--ink)">Ship targeted changes</text>
+              <text x="492" y="258" font-family="var(--sans)" font-size="11" fill="var(--muted)">Content briefs · Tech &amp; Agentic fixes</text>
+              <text x="492" y="276" font-family="var(--sans)" font-size="11" fill="var(--muted)">Offsite list for Brand Marketing</text>
+
+              <!-- Box 4: MEASURE (bottom-left) -->
+              <rect x="28" y="192" width="260" height="108" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="28" y="192" width="5" height="108" rx="2" fill="var(--accent)" />
+              <text x="48" y="216" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.2">04 · MEASURE  |  MONTHLY</text>
+              <text x="48" y="238" font-family="var(--sans)" font-size="13.5" font-weight="600" fill="var(--ink)">Verify lift &amp; commercial ROI</text>
+              <text x="48" y="258" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">4–8 wk test vs. control readouts</text>
+              <text x="48" y="276" font-family="var(--sans)" font-size="11.5" fill="var(--muted)">Share of voice, accuracy &amp; leads</text>
+
+              <!-- Connecting Arrows (Clockwise) -->
+              <path d="M 288 74 L 464 74" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr2)" />
+              <path d="M 602 128 L 602 184" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr2)" />
+              <path d="M 472 246 L 296 246" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr2)" />
+              <path d="M 158 192 L 158 136" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr2)" />
+            </svg>
+          </div>
+          <figcaption>
+            Every stage produces a concrete handoff artefact. Keeping the prompt set fixed for a quarter ensures
+            week-over-week comparisons reflect real signal rather than moving goalposts.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Question it answers</th>
+                <th>Output</th>
+                <th>Cadence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Track</td>
+                <td>Which questions do people ask, and what answers do AI assistants give?</td>
+                <td>Prompt set per market and funnel stage; answers logged with brand mentions and cited URLs</td>
+                <td>Weekly runs; prompt set reviewed quarterly</td>
+              </tr>
+              <tr>
+                <td>Diagnose</td>
+                <td>Where are we missing, wrong, weak, or not cited — and why?</td>
+                <td>Gap list paired with the cited sources behind each answer</td>
+                <td>Weekly</td>
+              </tr>
+              <tr>
+                <td>Fix</td>
+                <td>What do we change: our pages, the technical layer, or third-party sources?</td>
+                <td>Content briefs, Engineering tickets, offsite source list for Brand Marketing</td>
+                <td>Sprint by sprint</td>
+              </tr>
+              <tr>
+                <td>Measure</td>
+                <td>Did the answers change, and did it bring leads or sales?</td>
+                <td>Test vs. control readout, one-page monthly brand report</td>
+                <td>Monthly; experiments run 4–8 weeks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-note">
+          <div class="callout-icon">i</div>
+          <div class="callout-body">
+            <span class="callout-title">Judge trends across prompt sets, never one screenshot</span>
+            <p>
+              LLM outputs are probabilistic — the same prompt can phrase an answer or rotate citations from
+              one run to the next. Always run each prompt <strong>3–5 times per week per engine</strong> and
+              evaluate mention rates across the full intent group instead of reacting to a single answer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. TRACKING WHAT PEOPLE ASK AI -->
+      <section id="tracking" class="article-section">
+        <h2><span class="num">/03</span> Tracking the questions people ask AI</h2>
+        <p>
+          No brand gets a raw query log of what users type into ChatGPT or Perplexity. Instead, you build a
+          representative prompt set from the channels where customers already ask the exact same questions —
+          then run that fixed set against each AI assistant on a weekly schedule.
+        </p>
+
+        <h3>Eight sources for your prompt set</h3>
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>What it gives you</th>
+                <th>How to pull it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>GSC Search queries</td>
+                <td>Real question-style searches per market</td>
+                <td>Filter queries containing <em>how, where, best, vs, wie, wo, was, kann, lohnt</em>; group by intent</td>
+              </tr>
+              <tr>
+                <td>GSC Generative AI report</td>
+                <td>URLs appearing in AI Overviews and AI Mode by country &amp; device, with impressions, clicks, CTR, and AI query groups</td>
+                <td>Pull weekly via Search Console UI or the Search Console API (added Dec 2026) and join to page types</td>
+              </tr>
+              <tr>
+                <td>Customer service &amp; chat logs</td>
+                <td>Questions asked right before or right after buying</td>
+                <td>Export tickets from CS; cluster with embeddings or an LLM</td>
+              </tr>
+              <tr>
+                <td>On-site search &amp; form drop-offs</td>
+                <td>What visitors look for and where they hesitate</td>
+                <td>GA4 / BigQuery search and funnel events</td>
+              </tr>
+              <tr>
+                <td>People Also Ask &amp; autocomplete</td>
+                <td>Question variants Google already ties to the topic</td>
+                <td>Ahrefs, Semrush, or a SERP API in each market's language</td>
+              </tr>
+              <tr>
+                <td>Reviews, Reddit &amp; forums</td>
+                <td>Trust doubts and complaints in customers' own words</td>
+                <td>Export or scrape discussions; tag recurring themes</td>
+              </tr>
+              <tr>
+                <td>Sales &amp; front-line staff</td>
+                <td>Objections heard during demos, calls, or hand-over</td>
+                <td>A lightweight monthly intake form</td>
+              </tr>
+              <tr>
+                <td>Competitor content gaps</td>
+                <td>Questions competitors answer that you ignore</td>
+                <td>Ahrefs or Semrush content gap analysis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Five rules for building a durable prompt set</h3>
+        <ol>
+          <li><strong>Cluster into intents first</strong> — e.g. "how much does it cost", "is the brand trustworthy", "which option is best", "where is the nearest location".</li>
+          <li><strong>Select 150–300 prompts per brand and market</strong> spread across the full funnel: problem ("How do I…?"), comparison ("Brand A vs Brand B"), brand trust ("Is Brand X legitimate?"), and action ("[service] in [city] today").</li>
+          <li><strong>Write natural conversational prompts</strong> in each market's native language — not stiff keyword strings.</li>
+          <li><strong>Tag every prompt</strong> with brand, market, intent, funnel stage, and branded vs. non-branded. Those tags power every downstream dashboard.</li>
+          <li><strong>Lock the baseline set for a quarter</strong> so weekly trends stay apples-to-apples. Put newly discovered prompts in a separate expansion cohort.</li>
+        </ol>
+
+        <h3>Running it: visibility platform vs. DIY pipeline</h3>
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Approach</th>
+                <th>Best fit</th>
+                <th>Trade-offs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>AI visibility platform (Peec AI, Profound, Ahrefs Brand Radar, Semrush AI Visibility)</td>
+                <td>Default for multi-market brand teams</td>
+                <td>Automated daily multi-engine runs, share of voice, and cited-domain rollups out of the box</td>
+              </tr>
+              <tr>
+                <td>DIY API pipeline (Python / n8n → BigQuery)</td>
+                <td>Custom analysis, proprietary tagging, or prompts commercial tools miss</td>
+                <td>Low marginal cost and full warehouse ownership, though API responses with web search can differ slightly from consumer app UIs</td>
+              </tr>
+              <tr>
+                <td>Manual spot checks</td>
+                <td>Executive screenshots and qualitative QA</td>
+                <td>10–20 priority prompts per week in the live consumer apps, logged in a shared sheet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>First-party data you already have</h3>
+        <p>
+          Never rely on synthetic prompt sampling alone. Pair it with three first-party telemetry streams:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Search Console Generative AI performance reports:</strong> Launched in
+            <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">June 2026</a>
+            (initially impressions-only) and expanded in December 2026 with <strong>Total Clicks, Average CTR,
+            AI Query Groups with impression-share ranges, and Search Console API support</strong>. AI Overviews
+            and AI Mode remain aggregated into one combined Search view, making automated API pulls into BigQuery
+            essential for joining against page types.
+          </li>
+          <li>
+            <strong>GA4 "AI Assistants" channel group:</strong> Group referrers like <code>chatgpt.com</code>,
+            <code>perplexity.ai</code>, <code>gemini.google.com</code>, and <code>copilot.microsoft.com</code>
+            and tie them to leads or orders. Treat this as a lower bound because plenty of AI-assisted journeys
+            arrive via direct or branded search without a referrer.
+          </li>
+          <li>
+            <strong>Server logs:</strong> Count hits per page type from <code>Googlebot</code>,
+            <code>OAI-SearchBot</code> (which powers ChatGPT search citations — completely separate from
+            <code>GPTBot</code> model-training crawls, so blocking <code>GPTBot</code> does not block search
+            inclusion per <a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI's crawler docs</a>),
+            <code>ChatGPT-User</code> (on-demand user fetches), and <code>PerplexityBot</code>. Verify their
+            published IP ranges in your WAF/CDN rules so security filters do not silently block AI search bots.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. DIAGNOSTICS: METRICS & 4 GAP TYPES -->
+      <section id="diagnostics" class="article-section">
+        <h2><span class="num">/04</span> Analysis: 6 core metrics &amp; 4 gap types</h2>
+        <p>
+          Raw prompt logs are useless until they are structured. Every logged answer should be tagged with five
+          fields — an LLM can run the first labelling pass, but always manually audit a sample every week to
+          catch subtle hallucinations:
+        </p>
+        <ul>
+          <li><strong>Brand presence &amp; prominence:</strong> mentioned (yes/no), position in the answer, and whether recommended or merely listed.</li>
+          <li><strong>Competitors named</strong> in the same response.</li>
+          <li><strong>Cited URLs &amp; domain types:</strong> own site, competitors, media/review publishers, forums/Reddit, or directories.</li>
+          <li><strong>Factual accuracy:</strong> prices, fees, turnaround times, warranty, locations, and return terms checked against a single verified brand fact sheet.</li>
+          <li><strong>Sentiment &amp; framing:</strong> positive, neutral, or negative, plus the specific reason cited.</li>
+        </ul>
+
+        <h3>The six metrics that matter</h3>
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Formula</th>
+                <th>Decision it informs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mention rate</td>
+                <td>Runs where brand appears ÷ total runs in prompt group</td>
+                <td>Are we in the conversation at all?</td>
+              </tr>
+              <tr>
+                <td>Share of voice</td>
+                <td>Our mentions ÷ all brand mentions in the group</td>
+                <td>Are we winning or losing ground against competitors?</td>
+              </tr>
+              <tr>
+                <td>Own-citation share</td>
+                <td>Answers citing our domain ÷ answers mentioning us</td>
+                <td>Do our pages tell our story, or do third parties?</td>
+              </tr>
+              <tr>
+                <td>Accuracy rate</td>
+                <td>Answers with zero wrong facts ÷ answers mentioning us</td>
+                <td>Are AI assistants stating our current pricing &amp; policies?</td>
+              </tr>
+              <tr>
+                <td>Net sentiment</td>
+                <td>Positive mentions minus negative mentions</td>
+                <td>How is our brand framed when buyers ask about trust?</td>
+              </tr>
+              <tr>
+                <td>AI referral conversions</td>
+                <td>Leads, sign-ups, or orders from the GA4 AI channel</td>
+                <td>Does AI visibility translate into measurable business value?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Always slice every metric by <strong>market, intent, and funnel stage</strong>. A blended average hides
+          expensive blind spots — such as 90% visibility on branded queries while scoring 5% on high-intent
+          "best option" queries.
+        </p>
+
+        <h3>Four gap types — and the exact fix for each</h3>
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Gap type</th>
+                <th>What it looks like</th>
+                <th>Root cause</th>
+                <th>Primary fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Missing</td>
+                <td>Competitors are named; you are absent</td>
+                <td>No clear page answering the sub-intent, or absent from cited third-party lists</td>
+                <td>Publish or upgrade the canonical answer page; earn placement in cited comparisons</td>
+              </tr>
+              <tr>
+                <td>Wrong</td>
+                <td>Outdated prices, wrong fees, old policy terms</td>
+                <td>Conflicting facts across your own site or stale third-party articles</td>
+                <td>Centralise one fact source, update all on-site mentions, request corrections on cited publishers</td>
+              </tr>
+              <tr>
+                <td>Weak / Negative</td>
+                <td>Mentioned alongside doubts or complaints</td>
+                <td>Unanswered complaints in reviews/forums or vague marketing copy</td>
+                <td>Transparent fact-backed explanation pages, active review recency program, official forum responses</td>
+              </tr>
+              <tr>
+                <td>Uncited</td>
+                <td>AI repeats your facts but cites another domain</td>
+                <td>Your page is buried, hard to parse, JS-gated, or blocked to crawlers</td>
+                <td>Direct quotable answer near the top, server-side rendering, clean crawl access, matching structured data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Finally, group every cited URL by root domain and rank by frequency. In almost every market,
+          <strong>20 to 30 domains drive the majority of citations</strong>. That ranked domain list becomes the
+          shared roadmap for both your on-site content updates and Brand Marketing's offsite outreach.
+        </p>
+      </section>
+
+      <!-- 5. LIGHTHOUSE AGENTIC BROWSING -->
+      <section id="agentic-readiness" class="article-section">
+        <h2><span class="num">/05</span> Technical &amp; agentic readiness: Lighthouse Agentic Browsing</h2>
+        <p>
+          Diagnosis often uncovers an <strong>Uncited</strong> or <strong>Wrong</strong> gap caused not by copy,
+          but by how machines read and interact with your pages. Classic technical SEO covers crawlability,
+          canonicalization, server-side rendering, and structured data. In 2026, a second technical layer has
+          emerged right alongside it: <strong>agentic readiness</strong> — whether an autonomous browser agent
+          (like Gemini in Chrome or operator-style web agents) can reliably read, navigate, and execute actions
+          on your site without failing.
+        </p>
+        <p>
+          Google introduced an experimental <strong>Agentic Browsing</strong> audit category in
+          <strong>Lighthouse (13.3+ / Chrome 150)</strong> specifically to surface these engineering gaps.
+        </p>
+
+        <!-- GRAPHIC 3: LIGHTHOUSE AGENTIC BROWSING ARCHITECTURE -->
+        <figure class="diagram-figure">
+          <div class="diagram-head">
+            <span class="tag">Figure 03</span>
+            <span>Lighthouse Agentic Browsing · Scoring &amp; Audit Pillars</span>
+          </div>
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 820 320" role="img" aria-labelledby="fig3-title fig3-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="fig3-title">Google Lighthouse Agentic Browsing Audit Pillars and Fractional Scoring Model</title>
+              <desc id="fig3-desc">Diagram showing Lighthouse Agentic Browsing's fractional pass/fail ratio scoring model across four pillars: Accessibility Tree, Visual Stability (CLS), WebMCP Tool Contracts, and Discovery Manifests (llms.txt and ard.json).</desc>
+
+              <!-- Top Banner: Scoring Model -->
+              <rect x="18" y="16" width="784" height="60" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="38" y="40" font-family="var(--mono)" font-size="10" fill="var(--accent)" letter-spacing="1.4">SCORING MODEL · EXPERIMENTAL</text>
+              <text x="38" y="61" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink)">Fractional pass ratio (X / Y passed) — intentionally not a 0–100 score</text>
+              <rect x="634" y="30" width="150" height="32" rx="16" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="1" />
+              <text x="709" y="50" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--accent)">PASS RATIO + FLAGS</text>
+
+              <!-- 4 Pillars Grid (184px wide each, 16px gaps) -->
+              <!-- Pillar 1 -->
+              <rect x="18" y="96" width="184" height="164" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="18" y="96" width="184" height="4" rx="2" fill="var(--accent)" />
+              <text x="32" y="120" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.1">PILLAR 01</text>
+              <text x="32" y="140" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink)">Accessibility Tree</text>
+              <text x="32" y="162" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Programmatic names</text>
+              <text x="32" y="180" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Semantic ARIA roles</text>
+              <text x="32" y="198" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Labeled form controls</text>
+              <text x="32" y="216" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Clean DOM hierarchy</text>
+              <text x="32" y="246" font-family="var(--mono)" font-size="9" fill="var(--ink-soft)">MACHINE-EYE DATA MODEL</text>
+
+              <!-- Pillar 2 -->
+              <rect x="218" y="96" width="184" height="164" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="218" y="96" width="184" height="4" rx="2" fill="var(--accent)" />
+              <text x="232" y="120" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.1">PILLAR 02</text>
+              <text x="232" y="140" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink)">Visual Stability (CLS)</text>
+              <text x="232" y="162" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Zero late layout shifts</text>
+              <text x="232" y="180" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Prevents stale clicks</text>
+              <text x="232" y="198" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Fixed media sizing</text>
+              <text x="232" y="216" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Stable CTA placement</text>
+              <text x="232" y="246" font-family="var(--mono)" font-size="9" fill="var(--ink-soft)">BLOCKING AGENT FAILURE</text>
+
+              <!-- Pillar 3 -->
+              <rect x="418" y="96" width="184" height="164" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="418" y="96" width="184" height="4" rx="2" fill="var(--accent)" />
+              <text x="432" y="120" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.1">PILLAR 03</text>
+              <text x="432" y="140" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink)">WebMCP Contracts</text>
+              <text x="432" y="162" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Declarative HTML tools</text>
+              <text x="432" y="180" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Imperative JS tools</text>
+              <text x="432" y="198" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Valid input schemas</text>
+              <text x="432" y="216" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Tool health &amp; naming</text>
+              <text x="432" y="246" font-family="var(--mono)" font-size="9" fill="var(--ink-soft)">STRUCTURED EXECUTION</text>
+
+              <!-- Pillar 4 -->
+              <rect x="618" y="96" width="184" height="164" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="618" y="96" width="184" height="4" rx="2" fill="var(--accent)" />
+              <text x="632" y="120" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.1">PILLAR 04</text>
+              <text x="632" y="140" font-family="var(--sans)" font-size="12.5" font-weight="600" fill="var(--ink)">Discovery Manifests</text>
+              <text x="632" y="162" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• /llms.txt conformance</text>
+              <text x="632" y="180" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• /.well-known/ard.json</text>
+              <text x="632" y="198" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Site summary &amp; paths</text>
+              <text x="632" y="216" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">• Agent skill catalogs</text>
+              <text x="632" y="246" font-family="var(--mono)" font-size="9" fill="var(--ink-soft)">EMERGING / INFORMATIVE</text>
+
+              <!-- Footer distinction bar -->
+              <rect x="18" y="276" width="784" height="30" rx="6" fill="var(--accent-glow)" stroke="var(--accent)" stroke-width="1" />
+              <text x="410" y="295" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">
+                NOTE: GOOGLE SEARCH RANKING STILL REQUIRES NO SPECIAL AI FILES — THESE CHECKS TARGET AUTONOMOUS BROWSER AGENTS
+              </text>
+            </svg>
+          </div>
+          <figcaption>
+            Lighthouse evaluates agentic browsing with fractional pass ratios and informative flags rather than a
+            weighted 0–100 score, reflecting that standards like WebMCP and ARD are still evolving.
+          </figcaption>
+        </figure>
+
+        <h3>Why each pillar matters inside the "Fix" step</h3>
+        <ul>
+          <li>
+            <strong>No 0–100 score (by design):</strong> Unlike Performance or SEO, Lighthouse reports a
+            <strong>pass ratio</strong> and informative flags. Google deliberately avoids a single weighted score
+            so teams fix genuine usability barriers rather than chasing an arbitrary badge.
+          </li>
+          <li>
+            <strong>Accessibility Tree as the agent's DOM:</strong> Browser agents do not just "look" at pixels;
+            they parse the accessibility tree to identify buttons, links, and form fields. Missing accessible
+            names on icon buttons, unlabeled inputs, or broken ARIA roles break both assistive technologies and
+            autonomous agents.
+          </li>
+          <li>
+            <strong>CLS as a functional blocker:</strong> For humans, Cumulative Layout Shift is annoying. For
+            an agent that locates a "Book" or "Add to Cart" button at <code>t=0</code> and clicks it at
+            <code>t=1</code> after a late banner loads, layout shift causes misclicks and aborted checkouts.
+          </li>
+          <li>
+            <strong>WebMCP (Web Model Context Protocol):</strong> Evaluates whether interactive sites expose
+            structured tool contracts — either declaratively via HTML form markup or imperatively via JavaScript
+            APIs (currently rolling out via Chrome's WebMCP origin trial) — with valid tool names, descriptions,
+            and input schemas.
+          </li>
+          <li>
+            <strong>Discovery files (<code>/llms.txt</code> &amp; <code>/.well-known/ard.json</code>):</strong>
+            Checks conformance of optional machine-readable site summaries and Agent Resource Discovery
+            manifests (audited via Lighthouse's <code>ard-schema</code> check) for multi-agent ecosystems.
+          </li>
+        </ul>
+
+        <div class="callout callout-tip">
+          <div class="callout-icon">+</div>
+          <div class="callout-body">
+            <span class="callout-title">How to run it in CI or locally</span>
+            <p>
+              Run Lighthouse directly against staging or production templates before shipping major UI changes:
+              <code>npx lighthouse https://example.com/ --only-categories=agentic-browsing --view</code>.
+              Keep your priorities honest: fix Accessibility Tree and CLS failures first (they improve human UX,
+              Core Web Vitals, and agent reliability together), and adopt WebMCP or discovery manifests only when
+              your product actually benefits from agentic execution.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MEASURING IMPACT -->
+      <section id="measuring-impact" class="article-section">
+        <h2><span class="num">/06</span> Closing the loop: testing &amp; proving impact</h2>
+        <p>
+          Because AI search visibility fluctuates week to week, the only credible way to separate real impact from
+          model updates is controlled experimentation — the same discipline used in mature SEO programs.
+        </p>
+        <ul>
+          <li>
+            <strong>Split test by matched groups:</strong> Roll out template, content, or technical changes to
+            a treatment group of pages, categories, or cities while holding a matched control group unchanged
+            for <strong>4 to 8 weeks</strong>.
+          </li>
+          <li>
+            <strong>Read both SEO and AI metrics together:</strong> Track organic clicks, rankings, and GSC
+            Generative AI impressions/clicks alongside prompt-set mention rate, own-citation share, factual
+            accuracy, and GA4 AI-referral conversions.
+          </li>
+          <li>
+            <strong>Feed learnings back into the next sprint:</strong> Winning patterns scale across markets;
+            failed hypotheses get documented and dropped before wasting engineering cycles.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. PART 2 HANDOFF -->
+      <section id="part-2" class="article-section">
+        <h2><span class="num">/07</span> From loop to strategy</h2>
+        <p>
+          Running the operating loop tells you <em>where</em> you are winning, missing, wrong, weak, or uncited.
+          Turning that weekly gap list into a prioritized roadmap across Content, Engineering, and Brand
+          Marketing — including concrete playbooks for local multi-location and e-commerce brands — is the
+          subject of Part 2.
+        </p>
+
+        <div class="article-cta">
+          <h3>Continue to Part 2: <span class="em">Brand &amp; Content Strategy</span></h3>
+          <p>
+            Learn how to prioritize question groups with a clear scoring formula, map one canonical page per
+            intent, execute local and e-commerce AI search playbooks, and brief teams from loop data.
+          </p>
+          <a href="../aeo-brand-content-strategy/" class="btn btn-primary">
+            Read Part 2 <span class="arrow"></span>
+          </a>
+        </div>
+
+        <hr>
+        <h3>References &amp; further reading</h3>
+        <ul>
+          <li><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener">Google Search Central — AI features and your website</a></li>
+          <li><a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" target="_blank" rel="noopener">Google Search Central Blog — Search Console generative AI performance reports (June 2026)</a></li>
+          <li><a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">Chrome for Developers — Lighthouse documentation (Agentic Browsing)</a></li>
+          <li><a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener">OpenAI Documentation — Overview of OpenAI crawlers (OAI-SearchBot, GPTBot, ChatGPT-User)</a></li>
+        </ul>
+
+        <p style="font-size:15px;color:var(--muted);margin-top:28px;">
+          Want help setting up an AEO tracking pipeline, Search Console &amp; BigQuery reporting, or technical
+          AI-search audits? Explore my <a href="../../seo/">freelance SEO &amp; GEO services</a>,
+          <a href="../../seo/automation-services-python/">Python SEO automation services</a>, or
+          <a href="../../book/">book a consultation call</a>.
+        </p>
+      </section>
+
+    </article>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-eyebrow"><span class="dot-ind"></span> Get in touch</div>
+    <h2 class="contact-headline">Let's build something <br>that <span class="em">ranks.</span></h2>
+    <a href="mailto:kiranbabu.thatha@gmail.com?subject=AEO%20Operating%20Loop" class="contact-email">kiranbabu.thatha@gmail.com</a>
+    <div style="margin-top: 32px;">
+      <a href="../../book/" class="btn btn-primary">Book a call <span class="arrow"></span></a>
+    </div>
+    <div class="contact-channels">
+      <a href="mailto:kiranbabu.thatha@gmail.com?subject=AEO%20Operating%20Loop" class="contact-channel">Email</a>
+      <a href="https://www.linkedin.com/in/kiran-babu-thatha-0992b562/" target="_blank" rel="noopener" class="contact-channel">LinkedIn</a>
+      <a href="tel:+4917669150963" class="contact-channel">+49 176 6915 0963</a>
+      <span class="contact-channel">Berlin, Germany</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Kiran Babu Thatha. <span class="accent">All rights reserved</span></div>
+      <div>Built in Berlin <span class="dot-ind"></span> Booking 2026 engagements</div>
+      <div class="footer-links"><a href="../../">Home</a><a href="../../seo/">SEO Services</a><a href="../../seo/automation-services-python/">Python Automation</a><a href="../">Blog</a><a href="../../book/">Book a call</a><a href="../../privacy/">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px' });
+  document.querySelectorAll('.article-section, .contact').forEach((el) => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+}
+</script>
+
+<script src="../../theme.js?v=20261218" defer></script>
+
+</body>
+</html>
