@@ -218,7 +218,7 @@
           <span class="series-tag">Two-part AEO guide + open-source code</span>
           <strong>Part 1: The Operating Loop</strong> (this article) covers measurement, diagnostics, and technical/agentic readiness.
           <a href="../aeo-brand-content-strategy/">Part 2: Brand &amp; Content Strategy</a> ·
-          <a href="../aeo-operating-loop-python/">Open-Source Python Toolkit →</a>
+          <a href="../../seo/aeo-operating-loop-python/">Open-Source Python Toolkit →</a>
         </div>
       </div>
 
@@ -560,9 +560,9 @@
                 <td>Automated daily multi-engine runs, share of voice, and cited-domain rollups out of the box</td>
               </tr>
               <tr>
-                <td>DIY API pipeline (Python / n8n → BigQuery)</td>
+                <td><a href="../../seo/aeo-operating-loop-python/">DIY API pipeline (Python → SQLite / BigQuery)</a></td>
                 <td>Custom analysis, proprietary tagging, or prompts commercial tools miss</td>
-                <td>Low marginal cost and full warehouse ownership, though API responses with web search can differ slightly from consumer app UIs</td>
+                <td>Low marginal cost and full warehouse ownership, though API responses with web search can differ slightly from consumer app UIs. See my <a href="../../seo/aeo-operating-loop-python/">open-source Python AEO toolkit</a> for a ready-to-run setup.</td>
               </tr>
               <tr>
                 <td>Manual spot checks</td>
@@ -846,7 +846,8 @@
             <span class="callout-title">How to run it in CI or locally</span>
             <p>
               Run Lighthouse directly against staging or production templates before shipping major UI changes:
-              <code>npx lighthouse https://example.com/ --only-categories=agentic-browsing --view</code>.
+              <code>npx lighthouse https://example.com/ --only-categories=agentic-browsing --view</code>
+              (or automate it with <code>audit-agentic</code> in the <a href="../../seo/aeo-operating-loop-python/#telemetry-agentic">Python AEO Operating Loop toolkit</a>).
               Keep your priorities honest: fix Accessibility Tree and CLS failures first (they improve human UX,
               Core Web Vitals, and agent reliability together), and adopt WebMCP or discovery manifests only when
               your product actually benefits from agentic execution.
@@ -911,7 +912,8 @@
         </ul>
 
         <p style="font-size:15px;color:var(--muted);margin-top:28px;">
-          Want help setting up an AEO tracking pipeline, Search Console &amp; BigQuery reporting, or technical
+          Want to automate this loop yourself? Grab my <a href="../../seo/aeo-operating-loop-python/">open-source Python AEO Operating Loop toolkit</a>.
+          Need help setting up an AEO tracking pipeline, Search Console &amp; BigQuery reporting, or technical
           AI-search audits? Explore my <a href="../../seo/">freelance SEO &amp; GEO services</a>,
           <a href="../../seo/automation-services-python/">Python SEO automation services</a>, or
           <a href="../../book/">book a consultation call</a>.
