@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script src="/consent.js?v=20261118" defer></script>
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
+
+<!-- PRIMARY SEO META -->
+<title>Open-Source Python AEO Tracker: Automate the Operating Loop</title>
+<meta name="description" content="A free, brand-agnostic Python toolkit that automates the AEO operating loop across OpenAI, Gemini, Perplexity &amp; Claude with SQLite, briefs, and tests." />
+<meta name="author" content="Kiran Babu Thatha" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://kiranbabuthatha.com/blog/aeo-operating-loop-python/" />
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Open-Source Python AEO Tracker: Automate the Operating Loop" />
+<meta property="og:description" content="Track AI search prompts across OpenAI, Gemini, Perplexity, and Claude, diagnose citation gaps, generate content briefs, and measure lift in Python." />
+<meta property="og:url" content="https://kiranbabuthatha.com/blog/aeo-operating-loop-python/" />
+<meta property="og:site_name" content="Kiran Babu Thatha" />
+<meta property="og:locale" content="en_US" />
+<meta property="article:author" content="https://kiranbabuthatha.com/" />
+<meta property="article:section" content="AI Search &amp; Python Automation" />
+<meta property="article:published_time" content="2026-12-18" />
+<meta property="article:modified_time" content="2026-12-18" />
+<meta property="og:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
+
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Open-Source Python AEO Tracker: Automate the Operating Loop" />
+<meta name="twitter:description" content="Free, brand-agnostic Python CLI automating the full AEO Operating Loop: Track, Diagnose, Fix, and Measure." />
+<meta name="twitter:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta name="twitter:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
+
+<!-- FAVICON -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+
+<!-- FONTS & PRECONNECT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../styles.css?v=20261218c">
+
+<!-- SCHEMA.ORG STRUCTURED DATA -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://kiranbabuthatha.com/#person",
+      "name": "Kiran Babu Thatha",
+      "url": "https://kiranbabuthatha.com/",
+      "image": "https://kiranbabuthatha.com/og-image.png",
+      "jobTitle": ["Freelance SEO Consultant", "Senior Product Analyst"],
+      "address": { "@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE" },
+      "email": "kiranbabu.thatha@gmail.com",
+      "telephone": "+49-176-6915-0963",
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Otto-von-Guericke University Magdeburg" },
+        { "@type": "CollegeOrUniversity", "name": "Jawaharlal Nehru Technological University" }
+      ],
+      "knowsAbout": [
+        "Technical SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Python automation",
+        "Lighthouse Agentic Browsing",
+        "SEO experimentation and A/B testing"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/kiran-babu-thatha-0992b562/",
+        "https://github.com/kiranbabuthatha"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kiranbabuthatha.com/#website",
+      "url": "https://kiranbabuthatha.com/",
+      "name": "Kiran Babu Thatha",
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Blog",
+      "@id": "https://kiranbabuthatha.com/blog/#blog",
+      "url": "https://kiranbabuthatha.com/blog/",
+      "name": "Kiran Babu Thatha Blog",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/#website" }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://kiranbabuthatha.com/blog/aeo-operating-loop-python/#post",
+      "headline": "Open-Source Python AEO Tracker: Automate the Operating Loop",
+      "description": "A free, brand-agnostic Python toolkit that automates the AEO operating loop across OpenAI, Gemini, Perplexity & Claude with SQLite, briefs, and tests.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://kiranbabuthatha.com/og-image.png",
+        "width": 1200,
+        "height": 630
+      },
+      "url": "https://kiranbabuthatha.com/blog/aeo-operating-loop-python/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "wordCount": 1010,
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/blog/#blog" },
+      "author": { "@id": "https://kiranbabuthatha.com/#person" },
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kiranbabuthatha.com/blog/aeo-operating-loop-python/" },
+      "keywords": "Python AEO tracker, AI search automation, GEO prompt tracking, OpenAI web search API, Gemini grounding, Perplexity Sonar, Lighthouse Agentic Browsing"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kiranbabuthatha.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kiranbabuthatha.com/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Python AEO Operating Loop Toolkit", "item": "https://kiranbabuthatha.com/blog/aeo-operating-loop-python/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a href="../../" class="nav-logo">Kiran<span>.</span> Babu Thatha</a>
+    <div class="nav-links" id="primary-nav">
+      <a href="../../#about">About</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#impact">Impact</a>
+      <a href="../../seo/">SEO Services</a>
+      <a href="../" class="active">Blog</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" aria-label="Theme: auto, follows browser setting. Activate to switch.">
+        <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="../../book/" class="nav-cta">Book a call <span class="arrow"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a>
+    <span class="sep">/</span>
+    <a href="../">Blog</a>
+    <span class="sep">/</span>
+    <span class="current">Python AEO Operating Loop Toolkit</span>
+  </nav>
+</div>
+
+<!-- ARTICLE HERO -->
+<header class="article-hero container">
+  <div class="article-eyebrow">Open Source Tool · AEO &amp; Python</div>
+  <h1 class="article-title">
+    An open-source Python toolkit for the <span class="em">AEO operating loop</span>.
+  </h1>
+  <p class="article-standfirst">
+    A free, brand-agnostic Python CLI that turns the four-step AEO Operating Loop into code: track prompt
+    sets across <strong>OpenAI, Gemini, Perplexity, and Claude</strong>, diagnose all six KPIs and four
+    gap types, auto-generate prioritized content briefs and engineering tickets, and measure treatment vs.
+    control lift — with an offline mock mode so anyone can test it in ten seconds.
+  </p>
+  <div class="article-byline">
+    <span class="author">Kiran Babu Thatha</span>
+    <span class="sep"></span>
+    <time datetime="2026-12-18">Dec 18, 2026</time>
+    <span class="sep"></span>
+    <span>6 min read</span>
+    <span class="sep"></span>
+    <span>Product Analyst and SEO Consultant</span>
+  </div>
+</header>
+
+<!-- ARTICLE BODY -->
+<div class="article-shell container">
+  <div class="article-layout">
+
+    <!-- TOC -->
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-label">On this page</div>
+      <ol>
+        <li><a href="#why-built">Why I built it</a></li>
+        <li><a href="#architecture">Pipeline architecture</a></li>
+        <li><a href="#install">Install &amp; test offline</a></li>
+        <li><a href="#configure">Configure any brand</a></li>
+        <li><a href="#run-live">Run live across AI engines</a></li>
+        <li><a href="#telemetry-agentic">Telemetry, Agentic &amp; DiD tests</a></li>
+        <li><a href="#automation">GitHub Actions &amp; BigQuery</a></li>
+        <li><a href="#repo">Get the code</a></li>
+      </ol>
+    </aside>
+
+    <!-- CONTENT -->
+    <article class="article-body">
+
+      <div class="series-banner">
+        <div>
+          <span class="series-tag">Companion code to the AEO series</span>
+          Implements the full methodology from
+          <a href="../aeo-operating-loop/">Part 1: The AEO Operating Loop</a> and
+          <a href="../aeo-brand-content-strategy/">Part 2: Brand &amp; Content Strategy</a>.
+        </div>
+      </div>
+
+      <!-- 1. WHY I BUILT IT -->
+      <section id="why-built" class="article-section">
+        <h2><span class="num">/01</span> Why I built an open-source AEO toolkit</h2>
+        <p>
+          Most AI visibility SaaS platforms stop at step one: they show you a share-of-voice chart and leave
+          you to export CSVs, check factual accuracy by hand, write content briefs from scratch, and guess
+          whether your changes worked. Meanwhile, smaller teams and early-stage sites often cannot justify
+          an enterprise seat just to track 150 prompts across markets.
+        </p>
+        <p>
+          <strong>aeo-operating-loop</strong> is a lightweight, MIT-licensed Python CLI that automates the
+          entire <strong>Track → Diagnose → Fix → Measure</strong> loop with only two core dependencies
+          (<code>requests</code> and <code>PyYAML</code>) and a local SQLite trend database. Nothing is
+          hardcoded to a single site: every brand lives in plain YAML and CSV files you can version, diff,
+          or keep private inside a gitignored local folder.
+        </p>
+
+        <div class="callout callout-note">
+          <div class="callout-icon">i</div>
+          <div class="callout-body">
+            <span class="callout-title">API-only vs. consumer app nuance</span>
+            <p>
+              Web-grounded API responses can differ slightly from consumer chat interfaces, and AI answers
+              are stochastic from run to run. That is why the CLI defaults to <strong>3–5 repeats per
+              prompt</strong> and lets you join synthetic tracking against first-party telemetry (Google
+              Search Console Generative AI reports, GA4 AI referrals, and server-log bot hits).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ARCHITECTURE -->
+      <section id="architecture" class="article-section">
+        <h2><span class="num">/02</span> Pipeline architecture</h2>
+        <p>
+          One CLI entrypoint (<code>aeo_loop.py</code>) orchestrates every stage and writes both machine-readable
+          data (SQLite, CSV, JSON) and human-ready Markdown deliverables for Content, Engineering, and Brand
+          Marketing.
+        </p>
+
+        <!-- ARCHITECTURE SVG DIAGRAM -->
+        <figure class="diagram-figure">
+          <div class="diagram-head">
+            <span class="tag">Figure 01</span>
+            <span>aeo-operating-loop · End-to-End Data Flow</span>
+          </div>
+          <div class="diagram-canvas">
+            <svg viewBox="0 0 820 296" role="img" aria-labelledby="tfig1-title tfig1-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="tfig1-title">Architecture of the open-source Python AEO Operating Loop toolkit</title>
+              <desc id="tfig1-desc">Flow diagram showing brand YAML and CSV inputs feeding into the Python CLI across four AI search providers, first-party telemetry, and Lighthouse Agentic Browsing, storing history in SQLite and exporting Markdown briefs, tickets, offsite targets, DiD experiment readouts, and optional BigQuery tables.</desc>
+              <defs>
+                <marker id="tarr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <!-- Col 1: Inputs -->
+              <text x="112" y="20" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)" letter-spacing="1.2">1. BRAND CONFIGS</text>
+              <rect x="16" y="34" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="30" y="56" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">config.yaml</text>
+              <text x="30" y="74" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">Brand, domains, competitors</text>
+
+              <rect x="16" y="106" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="30" y="128" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">prompts.csv</text>
+              <text x="30" y="146" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">Tagged funnel &amp; cohorts</text>
+
+              <rect x="16" y="178" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="30" y="200" font-family="var(--mono)" font-size="10.5" font-weight="600" fill="var(--ink)">facts.yaml</text>
+              <text x="30" y="218" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">Truths &amp; forbidden claims</text>
+
+              <!-- Col 2: Engine + SQLite -->
+              <text x="410" y="20" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.2">2. AEO_LOOP.PY ENGINE</text>
+              <rect x="272" y="34" width="276" height="92" rx="8" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.4" />
+              <text x="288" y="56" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">TRACK + INGEST + AUDIT</text>
+              <text x="288" y="76" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink)">OpenAI · Gemini · Perplexity · Claude</text>
+              <text x="288" y="95" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">+ Offline Mock · GSC / GA4 / Logs</text>
+              <text x="288" y="112" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">+ Lighthouse Agentic Browsing CLI</text>
+
+              <rect x="272" y="144" width="276" height="92" rx="8" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <text x="288" y="166" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">DIAGNOSE + PLAN + MEASURE</text>
+              <text x="288" y="186" font-family="var(--sans)" font-size="11.5" font-weight="600" fill="var(--ink)">SQLite History + Gap Classifier</text>
+              <text x="288" y="205" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">6 KPIs · 4 Gaps · P0 Fact Override</text>
+              <text x="288" y="222" font-family="var(--sans)" font-size="10.5" fill="var(--muted)">DiD Experiment Z-Test · BigQuery</text>
+
+              <!-- Arrows Col 1 -> Col 2 -->
+              <path d="M 208 63 L 264 63" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+              <path d="M 208 135 C 236 135, 238 96, 264 96" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+              <path d="M 208 207 L 264 207" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+              <path d="M 410 126 L 410 138" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+
+              <!-- Col 3: Deliverables -->
+              <text x="708" y="20" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--muted)" letter-spacing="1.2">3. TEAM DELIVERABLES</text>
+              <rect x="612" y="34" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="612" y="34" width="4" height="58" rx="2" fill="var(--accent)" />
+              <text x="626" y="55" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">CONTENT BRIEFS</text>
+              <text x="626" y="74" font-family="var(--sans)" font-size="10.5" fill="var(--ink)">briefs/*.md · priorities.csv</text>
+
+              <rect x="612" y="106" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="612" y="106" width="4" height="58" rx="2" fill="var(--accent)" />
+              <text x="626" y="127" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">TECH &amp; OFFSITE</text>
+              <text x="626" y="146" font-family="var(--sans)" font-size="11" fill="var(--ink)">tickets.md &amp; offsite.csv</text>
+
+              <rect x="612" y="178" width="192" height="58" rx="6" fill="var(--bg-soft)" stroke="var(--line-strong)" stroke-width="1.2" />
+              <rect x="612" y="178" width="4" height="58" rx="2" fill="var(--accent)" />
+              <text x="626" y="199" font-family="var(--mono)" font-size="9.5" fill="var(--accent)">EXEC &amp; EXPERIMENT</text>
+              <text x="626" y="218" font-family="var(--sans)" font-size="11" fill="var(--ink)">monthly &amp; DiD readouts</text>
+
+              <!-- Arrows Col 2 -> Col 3 -->
+              <path d="M 548 168 C 578 168, 578 63, 604 63" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+              <path d="M 548 188 C 578 188, 578 135, 604 135" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+              <path d="M 548 207 L 604 207" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#tarr1)" />
+
+              <!-- Bottom Cron Bar -->
+              <rect x="16" y="252" width="788" height="30" rx="6" fill="var(--accent-glow)" stroke="var(--accent)" stroke-width="1" />
+              <text x="410" y="271" text-anchor="middle" font-family="var(--mono)" font-size="9.5" fill="var(--ink)">
+                SCHEDULING: GITHUB ACTIONS WEEKLY CRON (.github/workflows/weekly-aeo-loop.yml) · OPTIONAL BIGQUERY EXPORT
+              </text>
+            </svg>
+          </div>
+          <figcaption>
+            All brand-specific prompts, domains, and fact rules stay in declarative YAML/CSV files while the Python
+            engine manages retries, SQLite trend history, gap classification, and team-ready reports.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Loop Stage</th>
+                <th>Command</th>
+                <th>What It Produces</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">00 · Setup</span></td>
+                <td class="col-nowrap"><code>init</code></td>
+                <td>Scaffolds starter <code>config.yaml</code>, <code>prompts.csv</code>, <code>facts.yaml</code>, and <code>experiment.yaml</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">01 · Track</span></td>
+                <td class="col-nowrap"><code>track</code></td>
+                <td>Logs multi-repeat answers into SQLite (<code>data/*.db</code>) plus <code>raw_runs.csv</code> and <code>.json</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">01b · Ingest</span></td>
+                <td class="col-nowrap"><code>ingest</code></td>
+                <td>Joins GSC Generative AI exports, GA4 AI-assistant referrers, and server-log AI bot hits</td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">02 · Diagnose</span></td>
+                <td class="col-nowrap"><code>diagnose</code></td>
+                <td>6 KPIs, 4 gap types, top 30 cited domains, and <code>weekly_diagnosis.md</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">03 · Fix</span></td>
+                <td class="col-nowrap"><code>plan-fixes</code></td>
+                <td>Priority scores (with P0 wrong-fact override), <code>briefs/*.md</code>, engineering tickets, and <code>offsite_targets.csv</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">03b · Agentic</span></td>
+                <td class="col-nowrap"><code>audit-agentic</code></td>
+                <td>Lighthouse <code>agentic-browsing</code> fractional pass ratios saved to <code>agentic_audit.md</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">04 · Measure</span></td>
+                <td class="col-nowrap"><code>measure</code></td>
+                <td>4–8 week DiD experiment readout (<code>experiment_readout.md</code>) and 1-page <code>monthly_report.md</code></td>
+              </tr>
+              <tr>
+                <td class="col-nowrap"><span class="stage-pill">Full Loop</span></td>
+                <td class="col-nowrap"><code>run-all</code></td>
+                <td>Runs Track → Diagnose → Fix → Measure end to end (plus optional BigQuery export)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. INSTALL & TEST OFFLINE -->
+      <section id="install" class="article-section">
+        <h2><span class="num">/03</span> Install &amp; verify offline first</h2>
+        <p>
+          Clone the repository, install the two base dependencies, and run the offline end-to-end test suite.
+          No API keys or network calls are required to validate the entire pipeline:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">bash</span> / terminal <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-bash">git clone https://github.com/kiranbabuthatha/aeo-operating-loop.git
+cd aeo-operating-loop
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. Run offline end-to-end tests (expect: ALL PASSED)
+python test_loop.py
+
+# 2. Run the full 4-step loop on the included demo brand
+python aeo_loop.py run-all \
+  --config examples/demo_brand/config.yaml \
+  --engines mock \
+  --runs 3</code></pre>
+        </div>
+
+        <p>
+          The mock run executes 12 tagged prompts × 3 repeats, flags all four gap types (<code>Wrong</code>,
+          <code>Missing</code>, <code>Weak</code>, <code>Uncited</code>), promotes the wrong-fact intent to
+          <strong>P0 (Wrong Fact Override)</strong> in <code>priorities.csv</code>, writes per-intent Markdown
+          briefs under <code>outputs/demo_brand/briefs/</code>, and outputs a 1-page monthly report.
+        </p>
+      </section>
+
+      <!-- 4. CONFIGURE ANY BRAND -->
+      <section id="configure" class="article-section">
+        <h2><span class="num">/04</span> Configure your own brand (kept private locally)</h2>
+        <p>
+          <code>configs/local/</code> and <code>.env</code> are strictly gitignored, so you can track private
+          or pre-launch websites on your machine without ever exposing prompts or API keys in Git. Scaffold
+          a brand folder in one command:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">bash</span> / terminal <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-bash">python aeo_loop.py init \
+  --dir configs/local/my_site \
+  --brand "MyBrand" \
+  --domain "mybrand.com" \
+  --market "EU" \
+  --language "en"</code></pre>
+        </div>
+
+        <p>
+          Edit the generated <code>prompts.csv</code> with your 150–300 tagged questions (split across
+          <code>treatment</code> and <code>control</code> cohorts if you plan to run 4–8 week experiments)
+          and define your single source of truth in <code>facts.yaml</code> so outdated pricing or policy claims
+          are automatically caught as P0 violations:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">yaml</span> / facts.yaml <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-yaml">facts:
+  - id: "pricing_model"
+    topic: "Free comparison service"
+    canonical_statement: "MyBrand is 100% free to use with no subscription fee."
+    canonical_url: "https://mybrand.com/how-it-works/"
+    forbidden_patterns:
+      - '\b(paid subscription|monthly fee|charges \d+%)\b'
+    applies_to_intents: ["brand_trust", "brand_process"]</code></pre>
+        </div>
+      </section>
+
+      <!-- 5. RUN LIVE ACROSS AI ENGINES -->
+      <section id="run-live" class="article-section">
+        <h2><span class="num">/05</span> Run live across OpenAI, Gemini, Perplexity &amp; Claude</h2>
+        <p>
+          Copy <code>.env.example</code> to <code>.env</code> and supply keys only for the engines you want to
+          query. Every adapter enables live web grounding/search and extracts structured citations alongside
+          inline URLs, with automatic retry/backoff on 429 and 5xx responses:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">bash</span> / terminal <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-bash">cp .env.example .env
+# Populate OPENAI_API_KEY, GEMINI_API_KEY, PERPLEXITY_API_KEY, and/or ANTHROPIC_API_KEY
+
+python aeo_loop.py run-all \
+  --config configs/local/my_site/config.yaml \
+  --engines openai,gemini,perplexity,claude \
+  --runs 3</code></pre>
+        </div>
+      </section>
+
+      <!-- 6. TELEMETRY, AGENTIC & DID TESTS -->
+      <section id="telemetry-agentic" class="article-section">
+        <h2><span class="num">/06</span> First-party telemetry, Agentic audits &amp; DiD experiments</h2>
+        <p>
+          Pair synthetic prompt runs with your real first-party data, Lighthouse Agentic Browsing checks, and
+          controlled before/after experiment readouts:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">bash</span> / terminal <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-bash"># 1. Ingest GSC Generative AI CSV, GA4 AI referrals, and Nginx/Apache access logs
+python aeo_loop.py ingest \
+  --config configs/local/my_site/config.yaml \
+  --gsc-csv exports/gsc_genai.csv \
+  --ga4-csv exports/ga4_referrals.csv \
+  --access-log logs/access.log
+
+# 2. Run Lighthouse Agentic Browsing (Chrome 150+ / Node required)
+python aeo_loop.py audit-agentic \
+  --config configs/local/my_site/config.yaml \
+  --urls https://mybrand.com/,https://mybrand.com/how-it-works/
+
+# 3. Compute 4–8 week Treatment vs. Control DiD lift & monthly executive report
+python aeo_loop.py measure --config configs/local/my_site/config.yaml</code></pre>
+        </div>
+      </section>
+
+      <!-- 7. AUTOMATION & BIGQUERY -->
+      <section id="automation" class="article-section">
+        <h2><span class="num">/07</span> Weekly GitHub Actions &amp; optional BigQuery export</h2>
+        <p>
+          The repository ships with <code>.github/workflows/weekly-aeo-loop.yml</code> configured to run every
+          Monday at 06:00 UTC (or manually via <em>workflow_dispatch</em>), reading your API keys from GitHub
+          Repository Secrets and archiving the full <code>outputs/</code> folder as a 90-day artifact.
+        </p>
+        <p>
+          If your team reports out of Looker Studio or BigQuery, install the optional client dependencies and
+          append each diagnosed run straight to your warehouse:
+        </p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span class="lang">bash</span> / terminal <button class="copy-btn" type="button">Copy</button></div>
+          <pre><code class="language-bash">pip install -r requirements-optional.txt
+python aeo_loop.py export-bq \
+  --config configs/local/my_site/config.yaml \
+  --project your-gcp-project \
+  --dataset aeo_analytics</code></pre>
+        </div>
+      </section>
+
+      <!-- 8. REPO CTA -->
+      <section id="repo" class="article-section">
+        <h2><span class="num">/08</span> Grab the code</h2>
+        <p>
+          <strong>aeo-operating-loop</strong> is open source under the MIT license. Clone it, run the offline
+          test suite, and adapt it to any site or client team.
+        </p>
+
+        <div class="article-cta">
+          <h3>Automate your <span class="em">AEO operating loop</span></h3>
+          <p>
+            Brand-agnostic Python CLI with OpenAI, Gemini, Perplexity, and Claude adapters, SQLite trend
+            tracking, content briefs, Lighthouse Agentic parsing, and DiD experiment readouts.
+          </p>
+          <a href="https://github.com/kiranbabuthatha/aeo-operating-loop" target="_blank" rel="noopener" class="btn btn-primary">
+            View on GitHub <span class="arrow arrow-ext"></span>
+          </a>
+        </div>
+
+        <hr>
+        <p style="font-size:15px;color:var(--muted);">
+          Read the full methodology behind this codebase in
+          <a href="../aeo-operating-loop/">Part 1: The AEO Operating Loop</a> and
+          <a href="../aeo-brand-content-strategy/">Part 2: Brand &amp; Content Strategy for AI Search</a>.
+          Want a custom AEO tracking pipeline, BigQuery warehouse integration, or technical SEO/GEO audit for
+          your team? See my <a href="../../seo/automation-services-python/">Python SEO automation services</a>
+          or <a href="../../book/">book a consultation call</a>.
+        </p>
+      </section>
+
+    </article>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-eyebrow"><span class="dot-ind"></span> Get in touch</div>
+    <h2 class="contact-headline">Let's build something <br>that <span class="em">ranks.</span></h2>
+    <a href="mailto:kiranbabu.thatha@gmail.com?subject=AEO%20Operating%20Loop%20Toolkit" class="contact-email">kiranbabu.thatha@gmail.com</a>
+    <div style="margin-top: 32px;">
+      <a href="../../book/" class="btn btn-primary">Book a call <span class="arrow"></span></a>
+    </div>
+    <div class="contact-channels">
+      <a href="mailto:kiranbabu.thatha@gmail.com?subject=AEO%20Operating%20Loop%20Toolkit" class="contact-channel">Email</a>
+      <a href="https://www.linkedin.com/in/kiran-babu-thatha-0992b562/" target="_blank" rel="noopener" class="contact-channel">LinkedIn</a>
+      <a href="tel:+4917669150963" class="contact-channel">+49 176 6915 0963</a>
+      <span class="contact-channel">Berlin, Germany</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>© 2026 Kiran Babu Thatha. <span class="accent">All rights reserved</span></div>
+      <div>Built in Berlin <span class="dot-ind"></span> Booking 2026 engagements</div>
+      <div class="footer-links"><a href="../../">Home</a><a href="../../seo/">SEO Services</a><a href="../../seo/automation-services-python/">Python Automation</a><a href="../">Blog</a><a href="../../book/">Book a call</a><a href="../../privacy/">Privacy</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Syntax highlighting (highlight.js via CDN), themed in styles.css -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/bash.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/yaml.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.hljs) {
+    document.querySelectorAll('pre code').forEach((el) => { try { hljs.highlightElement(el); } catch (e) {} });
+  }
+});
+
+document.querySelectorAll('.code-wrap .copy-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const code = btn.closest('.code-wrap').querySelector('code');
+    if (!code) return;
+    navigator.clipboard.writeText(code.innerText).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied'; btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1600);
+    }).catch(() => {});
+  });
+});
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px' });
+  document.querySelectorAll('.article-section, .contact').forEach((el) => {
+    el.classList.add('reveal'); io.observe(el);
+  });
+}
+</script>
+
+<script src="../../theme.js?v=20261218" defer></script>
+
+</body>
+</html>
