@@ -1,7 +1,7 @@
-<!-- Legal text drafted with AI; review against the eRecht24 privacy generator before relying on it. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Legal text drafted with AI; review against the eRecht24 privacy generator before relying on it. -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -11,7 +11,7 @@
 
 <!-- PRIMARY SEO META -->
 <title>Privacy Policy: Kiran Babu Thatha</title>
-<meta name="description" content="How kiranbabuthatha.com handles personal data: hosting, cookies and consent, Google Analytics, Google Fonts, appointment booking, contact, and your rights under the GDPR." />
+<meta name="description" content="How kiranbabuthatha.com handles personal data: hosting, cookies, Google Analytics, Google Fonts, booking, contact, and your rights under the GDPR." />
 <meta name="author" content="Kiran Babu Thatha" />
 <meta name="robots" content="noindex, follow" />
 <link rel="canonical" href="https://kiranbabuthatha.com/privacy/" />
@@ -24,6 +24,7 @@
 <meta property="og:site_name" content="Kiran Babu Thatha" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
@@ -33,6 +34,7 @@
 <meta name="twitter:title" content="Privacy Policy: Kiran Babu Thatha" />
 <meta name="twitter:description" content="How kiranbabuthatha.com handles personal data and your rights under the GDPR." />
 <meta name="twitter:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta name="twitter:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
 
 <!-- FAVICON -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -44,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../styles.css?v=20261118">
+<link rel="stylesheet" href="../styles.css?v=20261218">
 
 <!-- SCHEMA.ORG STRUCTURED DATA -->
 <script type="application/ld+json">
@@ -52,10 +54,25 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://kiranbabuthatha.com/#person",
+      "name": "Kiran Babu Thatha",
+      "url": "https://kiranbabuthatha.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kiranbabuthatha.com/#website",
+      "url": "https://kiranbabuthatha.com/",
+      "name": "Kiran Babu Thatha",
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "inLanguage": "en"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://kiranbabuthatha.com/privacy/#webpage",
       "url": "https://kiranbabuthatha.com/privacy/",
       "name": "Privacy Policy: Kiran Babu Thatha",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/#website" },
       "about": { "@id": "https://kiranbabuthatha.com/#person" },
       "dateModified": "2026-11-18",
       "inLanguage": "en"
@@ -73,10 +90,10 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="../" class="nav-logo">Kiran<span>.</span> Babu Thatha</a>
-    <div class="nav-links">
+    <div class="nav-links" id="primary-nav">
       <a href="../#about">About</a>
       <a href="../#experience">Experience</a>
       <a href="../#impact">Impact</a>
@@ -91,14 +108,18 @@
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <a href="mailto:kiranbabu.thatha@gmail.com" class="nav-cta">Email me <span class="arrow"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </nav>
 
+<main id="main-content">
 <div class="container">
-  <div class="breadcrumb">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../">Home</a><span class="sep">/</span><span class="current">Privacy Policy</span>
-  </div>
+  </nav>
 </div>
 
 <header class="article-hero"><div class="container">
@@ -324,18 +345,19 @@
     </article>
   </div>
 </div></div>
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div>© 2026 Kiran Babu Thatha. <span class="accent">All rights reserved</span></div>
       <div>Built in Berlin <span class="dot-ind"></span> Booking 2026 engagements</div>
-      <div class="footer-links"><a href="./" aria-current="page">Privacy</a></div>
+      <div class="footer-links"><a href="../">Home</a><a href="../seo/">SEO Services</a><a href="../blog/">Blog</a><a href="../book/">Book a call</a><a href="./" aria-current="page">Privacy</a></div>
     </div>
   </div>
 </footer>
 
-<script src="../theme.js?v=20260704" defer></script>
+<script src="../theme.js?v=20261218" defer></script>
 
 </body>
 </html>

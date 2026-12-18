@@ -10,9 +10,9 @@
 
 <!-- PRIMARY SEO META -->
 <title>SEO, Python and Automation Blog: Kiran Babu Thatha</title>
-<meta name="description" content="Practical tutorials and write-ups on technical SEO, Python automation, and search engine optimisation from Kiran Babu Thatha, product analyst and SEO consultant in Berlin." />
+<meta name="description" content="Practical tutorials on technical SEO, Python automation, and search engineering by Kiran Babu Thatha, product analyst and SEO consultant in Berlin." />
 <meta name="author" content="Kiran Babu Thatha" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="https://kiranbabuthatha.com/blog/" />
 
 <!-- OPEN GRAPH -->
@@ -23,15 +23,17 @@
 <meta property="og:site_name" content="Kiran Babu Thatha" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
 
 <!-- TWITTER / X -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Blog: Kiran Babu Thatha" />
+<meta name="twitter:title" content="SEO, Python and Automation Blog: Kiran Babu Thatha" />
 <meta name="twitter:description" content="Tutorials on technical SEO, Python automation, and search optimisation." />
 <meta name="twitter:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta name="twitter:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
 
 <!-- FAVICON -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -43,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../styles.css?v=20261118">
+<link rel="stylesheet" href="../styles.css?v=20261218">
 
 <!-- SCHEMA.ORG STRUCTURED DATA -->
 <script type="application/ld+json">
@@ -80,25 +82,44 @@
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://kiranbabuthatha.com/#website",
+      "url": "https://kiranbabuthatha.com/",
+      "name": "Kiran Babu Thatha",
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "inLanguage": "en"
+    },
+    {
       "@type": "Blog",
       "@id": "https://kiranbabuthatha.com/blog/#blog",
       "name": "Kiran Babu Thatha Blog",
       "url": "https://kiranbabuthatha.com/blog/",
-      "description": "Tutorials and write-ups on technical SEO, Python automation, and search optimisation.",
+      "description": "Practical tutorials on technical SEO, Python automation, and search engineering by Kiran Babu Thatha, product analyst and SEO consultant in Berlin.",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/#website" },
       "author": { "@id": "https://kiranbabuthatha.com/#person" },
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
       "blogPost": [
         {
           "@type": "BlogPosting",
-          "headline": "Python SEO Crawler: Automate Technical Audits Without Screaming Frog",
+          "headline": "Python SEO Crawler: Technical Audits Without Screaming Frog",
+          "description": "A free, open-source Python SEO crawler that checks canonical tags, hreflang, meta data, broken links, and structured data. Built by Kiran Babu Thatha.",
           "url": "https://kiranbabuthatha.com/blog/seo-crawler/",
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kiranbabuthatha.com/blog/seo-crawler/" },
+          "image": "https://kiranbabuthatha.com/og-image.png",
           "datePublished": "2026-06-08",
+          "dateModified": "2026-12-18",
           "author": { "@id": "https://kiranbabuthatha.com/#person" }
         },
         {
           "@type": "BlogPosting",
           "headline": "Automating XML Sitemap Generation with Python",
+          "description": "Step-by-step guide to generating Google-compliant XML sitemaps with Python and submitting them via the Search Console API using Sitemaps_Automation.",
           "url": "https://kiranbabuthatha.com/blog/automating-xml-sitemap-generation-with-python/",
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://kiranbabuthatha.com/blog/automating-xml-sitemap-generation-with-python/" },
+          "image": "https://kiranbabuthatha.com/og-image.png",
           "datePublished": "2026-06-06",
+          "dateModified": "2026-12-18",
           "author": { "@id": "https://kiranbabuthatha.com/#person" }
         }
       ]
@@ -116,10 +137,10 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="../" class="nav-logo">Kiran<span>.</span> Babu Thatha</a>
-    <div class="nav-links">
+    <div class="nav-links" id="primary-nav">
       <a href="../#about">About</a>
       <a href="../#experience">Experience</a>
       <a href="../#impact">Impact</a>
@@ -133,14 +154,18 @@
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <a href="../book/" class="nav-cta">Book a call <span class="arrow"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </nav>
 
+<main id="main-content">
 <div class="container">
-  <div class="breadcrumb">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../">Home</a><span class="sep">/</span><span class="current">Blog</span>
-  </div>
+  </nav>
 </div>
 
 <header class="hero container">
@@ -204,7 +229,7 @@
           as clean CSV and JSON. A full walkthrough of my open-source SEO Audit Crawler.
         </p>
         <div class="post-card-meta">
-          <span>Jun 8, 2026</span>
+          <time datetime="2026-06-08">Jun 8, 2026</time>
           <span class="sep"></span>
           <span>11 min read</span>
           <span class="read-more">Read article</span>
@@ -220,7 +245,7 @@
           credentials and submitting them automatically via the API.
         </p>
         <div class="post-card-meta">
-          <span>Jun 6, 2026</span>
+          <time datetime="2026-06-06">Jun 6, 2026</time>
           <span class="sep"></span>
           <span>9 min read</span>
           <span class="read-more">Read article</span>
@@ -235,7 +260,7 @@
 <section id="contact" class="contact">
   <div class="container">
     <div class="contact-eyebrow"><span class="dot-ind"></span> Get in touch</div>
-    <h2 class="contact-headline">Let's build something<br>that <span class="em">ranks.</span></h2>
+    <h2 class="contact-headline">Let's build something <br>that <span class="em">ranks.</span></h2>
     <a href="mailto:kiranbabu.thatha@gmail.com" class="contact-email">kiranbabu.thatha@gmail.com</a>
     <div style="margin-top: 32px;">
       <a href="../book/" class="btn btn-primary">Book a call <span class="arrow"></span></a>
@@ -248,29 +273,32 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div>© 2026 Kiran Babu Thatha. <span class="accent">All rights reserved</span></div>
       <div>Built in Berlin <span class="dot-ind"></span> Booking 2026 engagements</div>
-      <div class="footer-links"><a href="../privacy/">Privacy</a></div>
+      <div class="footer-links"><a href="../">Home</a><a href="../seo/">SEO Services</a><a href="../seo/automation-services-python/">Python Automation</a><a href="../book/">Book a call</a><a href="../privacy/">Privacy</a></div>
     </div>
   </div>
 </footer>
 
 <script>
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px' });
+  document.querySelectorAll('section, .post-card').forEach((el) => {
+    el.classList.add('reveal'); io.observe(el);
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-document.querySelectorAll('section, .post-card').forEach((el) => {
-  el.classList.add('reveal'); io.observe(el);
-});
+}
 </script>
 
-<script src="../theme.js?v=20260704" defer></script>
+<script src="../theme.js?v=20261218" defer></script>
 
 </body>
 </html>

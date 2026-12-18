@@ -600,7 +600,7 @@ section { padding: 120px 0; position: relative; }
 /* Legal links: "Privacy" here, then consent.js appends "Cookie settings" as
    the next sibling. Auto margins keep both together on the right. */
 .footer-inner > div:first-child { margin-right: auto; }
-.footer-links { margin-left: auto; }
+.footer-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; }
 .footer-links a, .footer .kbt-cookie-link {
   color: inherit; text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: 3px;
@@ -612,9 +612,31 @@ section { padding: 120px 0; position: relative; }
   .footer-inner > div:first-child, .footer-links { margin: 0; }
 }
 
+/* ACCESSIBILITY */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
 /* REVEAL */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
 .reveal.in { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* MOBILE NAV TOGGLE */
+.nav-toggle {
+  display: none;
+  width: 36px; height: 36px; flex: none; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  background: none; color: var(--muted); cursor: pointer;
+  align-items: center; justify-content: center;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.nav-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.nav-toggle svg { width: 16px; height: 16px; }
 
 /* THEME TOGGLE — cycles auto / light / dark; icon reflects current mode. */
 .nav-actions { display: flex; align-items: center; gap: 14px; }
@@ -1087,7 +1109,15 @@ a.service[aria-disabled="true"] .service-link { color: var(--muted-2); }
 
 /* RESPONSIVE */
 @media (max-width: 880px) {
-  .nav-links { display: none; }
+  .nav-inner { flex-wrap: wrap; gap: 12px; padding: 14px 20px; }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none; width: 100%; order: 3;
+    flex-direction: column; gap: 16px;
+    padding: 16px 0 8px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-links.open { display: flex; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }

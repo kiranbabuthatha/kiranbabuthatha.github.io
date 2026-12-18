@@ -10,9 +10,9 @@
 
 <!-- PRIMARY SEO META -->
 <title>Book a Consultation Call: Kiran Babu Thatha</title>
-<meta name="description" content="Book a consultation call with Kiran Babu Thatha, freelance SEO consultant and product analyst in Berlin. Pick a time directly in the calendar, or reach out by email." />
+<meta name="description" content="Book a consultation call with Kiran Babu Thatha, freelance SEO consultant in Berlin. Pick a calendar slot to discuss technical SEO, GEO, or Python." />
 <meta name="author" content="Kiran Babu Thatha" />
-<meta name="robots" content="index, follow" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <link rel="canonical" href="https://kiranbabuthatha.com/book/" />
 
 <!-- OPEN GRAPH -->
@@ -23,6 +23,7 @@
 <meta property="og:site_name" content="Kiran Babu Thatha" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
@@ -32,18 +33,20 @@
 <meta name="twitter:title" content="Book a Consultation Call: Kiran Babu Thatha" />
 <meta name="twitter:description" content="Pick a time for a consultation call on technical SEO, GEO, experimentation, or Python automation." />
 <meta name="twitter:image" content="https://kiranbabuthatha.com/og-image.png" />
+<meta name="twitter:image:alt" content="Kiran Babu Thatha, freelance SEO consultant and Senior Product Analyst in Berlin" />
 
 <!-- FAVICON -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 
-<!-- FONTS -->
+<!-- FONTS & PRECONNECT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://calendar.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="../styles.css?v=20261118">
+<link rel="stylesheet" href="../styles.css?v=20261218">
 
 <!-- SCHEMA.ORG STRUCTURED DATA -->
 <script type="application/ld+json">
@@ -80,11 +83,21 @@
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://kiranbabuthatha.com/#website",
+      "url": "https://kiranbabuthatha.com/",
+      "name": "Kiran Babu Thatha",
+      "publisher": { "@id": "https://kiranbabuthatha.com/#person" },
+      "inLanguage": "en"
+    },
+    {
       "@type": "ContactPage",
       "@id": "https://kiranbabuthatha.com/book/#webpage",
       "url": "https://kiranbabuthatha.com/book/",
       "name": "Book a Consultation Call: Kiran Babu Thatha",
-      "description": "Book a consultation call with Kiran Babu Thatha, freelance SEO consultant and product analyst in Berlin.",
+      "description": "Book a consultation call with Kiran Babu Thatha, freelance SEO consultant in Berlin. Pick a calendar slot to discuss technical SEO, GEO, or Python.",
+      "dateModified": "2026-12-18",
+      "isPartOf": { "@id": "https://kiranbabuthatha.com/#website" },
       "about": { "@id": "https://kiranbabuthatha.com/#person" },
       "significantLink": "https://calendar.app.google/vc6QxcURMeBb6ysV7",
       "inLanguage": "en"
@@ -102,10 +115,10 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <div class="nav-inner">
     <a href="../" class="nav-logo">Kiran<span>.</span> Babu Thatha</a>
-    <div class="nav-links">
+    <div class="nav-links" id="primary-nav">
       <a href="../#about">About</a>
       <a href="../#experience">Experience</a>
       <a href="../#impact">Impact</a>
@@ -120,14 +133,18 @@
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
       <a href="mailto:kiranbabu.thatha@gmail.com" class="nav-cta">Email me <span class="arrow"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </nav>
 
+<main id="main-content">
 <div class="container">
-  <div class="breadcrumb">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../">Home</a><span class="sep">/</span><span class="current">Book a Call</span>
-  </div>
+  </nav>
 </div>
 
 <header class="service-page-hero container">
@@ -163,11 +180,60 @@
   </div>
 </section>
 
+<!-- WHAT TO EXPECT -->
+<section id="what-to-expect" class="experience-bg">
+  <div class="container">
+    <div class="section-tag"><span class="num">01</span> Before we meet</div>
+    <h2 class="section-headline">What to expect on <span class="em">the call.</span></h2>
+    <p class="section-intro">
+      A focused working conversation, not a sales pitch. We look at your current organic search
+      bottleneck, clarify what is worth fixing first, and see whether working together makes sense.
+    </p>
+
+    <div class="process">
+      <div class="process-step">
+        <div class="process-num">/01</div>
+        <h3 class="process-title">Technical SEO &amp; indexation</h3>
+        <p class="process-desc">
+          Crawl waste, canonical conflicts, hreflang architecture across EN/DE/FR markets, site
+          migrations, or Search Console indexing drops.
+        </p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">/02</div>
+        <h3 class="process-title">Python SEO automation</h3>
+        <p class="process-desc">
+          Automating XML sitemap pipelines, URL curation, deduplication, internal linking engines,
+          or self-service SEO guardrails. See the
+          <a href="../seo/automation-services-python/" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">full Python automation scope</a>.
+        </p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">/03</div>
+        <h3 class="process-title">GEO &amp; experimentation</h3>
+        <p class="process-desc">
+          Tracking and growing citations in Google AI Overviews, ChatGPT, and Perplexity, or
+          designing statistically rigorous SEO A/B tests and BigQuery/GA4 reporting.
+        </p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">/04</div>
+        <h3 class="process-title">Clear next steps</h3>
+        <p class="process-desc">
+          You leave with concrete diagnostic angles. If it is a fit for a freelance audit, build,
+          retainer, or a Senior Product Analyst role, I follow up with a scoped proposal within
+          48 hours. Browse <a href="../seo/" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;">all SEO services</a> beforehand if helpful.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="container">
     <div class="contact-eyebrow"><span class="dot-ind"></span> Prefer email?</div>
-    <h2 class="contact-headline">No calendar,<br>no <span class="em">problem.</span></h2>
+    <h2 class="contact-headline">No calendar, <br>no <span class="em">problem.</span></h2>
     <a href="mailto:kiranbabu.thatha@gmail.com?subject=Consultation%20Call" class="contact-email">kiranbabu.thatha@gmail.com</a>
     <div class="contact-channels">
       <a href="mailto:kiranbabu.thatha@gmail.com?subject=Consultation%20Call" class="contact-channel">Email</a>
@@ -177,29 +243,32 @@
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
       <div>© 2026 Kiran Babu Thatha. <span class="accent">All rights reserved</span></div>
       <div>Built in Berlin <span class="dot-ind"></span> Booking 2026 engagements</div>
-      <div class="footer-links"><a href="../privacy/">Privacy</a></div>
+      <div class="footer-links"><a href="../">Home</a><a href="../seo/">SEO Services</a><a href="../seo/automation-services-python/">Python Automation</a><a href="../blog/">Blog</a><a href="../privacy/">Privacy</a></div>
     </div>
   </div>
 </footer>
 
 <script>
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0, rootMargin: '0px' });
+  document.querySelectorAll('section').forEach((el) => {
+    el.classList.add('reveal'); io.observe(el);
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-document.querySelectorAll('section').forEach((el) => {
-  el.classList.add('reveal'); io.observe(el);
-});
+}
 </script>
 
-<script src="../theme.js?v=20260704" defer></script>
+<script src="../theme.js?v=20261218" defer></script>
 
 </body>
 </html>

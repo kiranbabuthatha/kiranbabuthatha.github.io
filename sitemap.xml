@@ -2,23 +2,30 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kiranbabuthatha.com/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://kiranbabuthatha.com/seo/</loc>
-  </url>
-  <url>
-    <loc>https://kiranbabuthatha.com/book/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://kiranbabuthatha.com/seo/automation-services-python/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://kiranbabuthatha.com/book/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://kiranbabuthatha.com/blog/</loc>
-  </url>
-  <url>
-    <loc>https://kiranbabuthatha.com/blog/automating-xml-sitemap-generation-with-python/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://kiranbabuthatha.com/blog/seo-crawler/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://kiranbabuthatha.com/blog/automating-xml-sitemap-generation-with-python/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
